@@ -1,0 +1,161 @@
+nano ~/Desktop/rewardly_clean/lib/screens/home_screen.dart
+nano ~/Desktop/rewardly_clean/lib/screens/home_screen.dart
+nano ~/Desktop/rewardly_clean/lib/screens/home_screen.dart
+nano ~/Desktop/rewardly_clean/lib/screens/home_screen.dart
+open -e ~/Desktop/rewardly_clean/lib/screens/home_screen.dart
+x                        SizedBox(
+                          height: 160,
+                          child: ListView(
+                            scrollDirection: Axis.horizontal,
+                            children: const [
+                              SizedBox(width: 6),
+                              _OfferCard(title: "Nike", category: "Footwear", percent: "UP TO 12% CASHBACK", offers: "5 offers", distance: "1.2 km", color: Color(0xFFF6B042)),
+                              SizedBox(width: 12),
+                              _OfferCard(title: "Croma", category: "Electro", percent: "UP TO 15% CASHBACK", offers: "3 offers", distance: "1.0 km", color: Color(0xFF4B6CF7)),
+                              SizedBox(width: 12),
+                              _OfferCard(title: "ZARA", category: "Fashion", percent: "UP TO 10% CASHBACK", offers: "2 offers", distance: "0.8 km", color: Color(0xFFF1B9C7)),
+                              SizedBox(width: 12),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 12),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 6.0),
+                          child: Text("Explore", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                        ),
+
+                        const SizedBox(height: 8),
+
+                        Expanded(
+                          child: GridView.count(
+                            physics: const NeverScrollableScrollPhysics(),
+                            crossAxisCount: 4,
+                            childAspectRatio: 0.8,
+                            padding: const EdgeInsets.only(top: 6),
+                            children: [
+                              _FeatureButton(icon: Icons.local_offer, label: "Offers", onTapRoute: "/offers"),
+                              _FeatureButton(icon: Icons.store, label: "Stores", onTapRoute: "/offers"),
+                              _FeatureButton(icon: Icons.history, label: "History", onTapRoute: "/wallet"),
+                              _FeatureButton(icon: Icons.card_giftcard, label: "Gifts", onTapRoute: "/rewards"),
+                              _FeatureButton(icon: Icons.account_balance_wallet, label: "Wallet", onTapRoute: "/wallet"),
+                              _FeatureButton(icon: Icons.person, label: "Profile", onTapRoute: "/profile"),
+                              _FeatureButton(icon: Icons.map, label: "Nearby", onTapRoute: "/offers"),
+                              _FeatureButton(icon: Icons.help_outline, label: "Help", onTapRoute: "/profile"),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TagChip extends StatelessWidget {
+  final String label;
+  final Color color;
+  const _TagChip({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+    );
+  }
+}
+
+class _OfferCard extends StatelessWidget {
+  final String title;
+  final String category;
+  final String percent;
+  final String offers;
+  final String distance;
+  final Color color;
+
+  const _OfferCard(
+      {required this.title,
+      required this.category,
+      required this.percent,
+      required this.offers,
+      required this.distance,
+      required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureRecognizer(
+      onTap: () => Navigator.pushNamed(context, "/offers"),
+      child: Container(
+        width: 220,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 10,
+                offset: const Offset(0, 6))
+          ],
+        ),
+      child: Column(crossAxisAlignment: CrossAxisStart,
+      
+      ]
+      )))
+  }
+}
+
+                          height: 28,
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.arrow_drop_down,
+                            color: Colors.deepPurple,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
+              const Text("Tap the wheel to spin",
+                  style: TextStyle(color: Colors.white70)),
+              const SizedBox(height: 22),
+
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "Home content",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

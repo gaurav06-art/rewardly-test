@@ -1,0 +1,47 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+build/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/ServiceDefinitions.json
+*.lock
+pubspec.lock
+
+# CocoaPods
+ios/Pods/
+ios/Podfile.lock
+
+# Generated files
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+*.log
+
+# macOS
+.DS_Store
+
+# Android
+**/local.properties
+
+# IntelliJ / Android Studio
+*.iml
+*.hprof
+
+# User settings
+*.swp
+*~.nib
+
+# Keystores
+*.jks
+*.keystore
+
+# Firebase files (do not commit sensitive config to public repos)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
