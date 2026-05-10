@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'theme.dart';
+import 'screens/home_screen.dart';
+import 'screens/spin_screen.dart';
+import 'screens/offers_screen.dart';
+import 'screens/wallet_screen.dart';
+import 'screens/rewards_screen.dart';
+import 'screens/refer_screen.dart';
+import 'screens/profile_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 🔥 Initialize Firebase properly
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  runApp(const RewardlyApp());
+}
+
+class RewardlyApp extends StatelessWidget {
+  const RewardlyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Rewardly',
+      debugShowCheckedModeBanner: false,
+      theme: RewardlyTheme.darkTheme,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const HomeScreen(),
+        '/spin': (context) => const SpinScreen(),
+        '/offers': (context) => const OffersScreen(),
+        '/wallet': (context) => const WalletScreen(),
+        '/rewards': (context) => const RewardsScreen(),
+        '/refer': (context) => const ReferScreen(),
+        '/profile': (context) => const ProfileScreen(),
+      },
+    );
+  }
+}

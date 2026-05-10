@@ -84,7 +84,7 @@ class RewardlyTheme {
 
   /// CATEGORY CHIP STYLE
   static BoxDecoration chipDecoration = BoxDecoration(
-    color: Colors.white.withOpacity(0.15),
+    color: Colors.white.withValues(alpha: 0.15),
     borderRadius: BorderRadius.circular(20),
     border: Border.all(color: Colors.white24),
   );

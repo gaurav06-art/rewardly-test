@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+import '../theme.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF0F0F0F),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // HEADER
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.fromLTRB(20, 60, 20, 20),
+                      decoration: BoxDecoration(
+                        gradient: RewardlyTheme.headerGradient,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("Good Evening, sir", style: RewardlyTheme.titleLarge),
+                          const SizedBox(height: 4),
+                          Text("Spin and earn exciting rewards",
+                              style: RewardlyTheme.bodyMedium),
+                          const SizedBox(height: 24),
+
+                          // SPIN BUTTON CARD
+                          GestureDetector(
+                            onTap: () => Navigator.pushNamed(context, "/spin"),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 20, horizontal: 18),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.12),
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(color: Colors.white24),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text("Tap to Spin Now",
+                                      style: RewardlyTheme.titleMedium),
+                                  const Icon(Icons.play_circle_fill,
+                                      size: 34, color: Colors.white),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          // MY REWARDS BUTTON
+                          GestureDetector(
+                            onTap: () => Navigator.pushNamed(context, "/rewards"),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 18, horizontal: 18),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.10),
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(color: Colors.white24),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text("My Rewards",
+                                      style: RewardlyTheme.bodyLarge),
+                                  const Icon(Icons.card_giftcard,
+                                      size: 26, color: Colors.white),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // CATEGORIES
+                    const SizedBox(height: 20),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child:
+                          Text("Categories", style: RewardlyTheme.darkTitle),
+                    ),
+                    const SizedBox(height: 14),
+
+                    SizedBox(
+                      height: 46,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        children: const [
+                          _CategoryChip(label: "Fashion"),
+                          SizedBox(width: 10),
+                          _CategoryChip(label: "Food"),
+                          SizedBox(width: 10),
+                          _CategoryChip(label: "Electronics"),
+                          SizedBox(width: 10),
+                          _CategoryChip(label: "Beauty"),
+                          SizedBox(width: 10),
+                          _CategoryChip(label: "Grocery"),
+                          SizedBox(width: 10),
+                          _CategoryChip(label: "Trending"),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 28),
+
+                    // NEARBY STORES BUTTON
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: ElevatedButton(
+                        onPressed: () => Navigator.pushNamed(context, "/offers"),
+                        style: RewardlyTheme.primaryButton,
+                        child: const Text("Nearby Stores"),
+                      ),
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    // CONTENT AREA
+                    Expanded(
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.only(bottom: 30),
+                        child: Text(
+                          "More premium content coming soon…",
+                          style: RewardlyTheme.darkBody,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CategoryChip extends StatelessWidget {
+  final String label;
+  const _CategoryChip({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: RewardlyTheme.chipDecoration,
+      child: Text(
+        label,
+        style: RewardlyTheme.darkBody,
+      ),
+    );
+  }
+}
